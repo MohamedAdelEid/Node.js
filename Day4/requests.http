@@ -1,0 +1,110 @@
+@baseUrl = http://localhost:3000
+@token = {{login.response.body.data.token}}
+@userId = {{login.response.body.data.user._id}}
+@postId = {{createPost.response.body.data._id}}
+@commentId = {{createComment.response.body.data._id}}
+
+
+# @name signup
+POST {{baseUrl}}/users/signup
+Content-Type: application/json
+
+{
+    "name": "Karim User",
+    "email": "karim3@example.com",
+    "password": "password123"
+}
+
+###
+
+# @name login
+POST {{baseUrl}}/users/signin
+Content-Type: application/json
+
+{
+    "email": "karim@example.com",
+    "password": "password123"
+}
+
+
+
+###
+
+# Create Post
+# @name createPost
+POST {{baseUrl}}/posts
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "My First Post",
+  "content": "This is the content of my post"
+}
+
+
+###
+
+# Get All Posts
+GET {{baseUrl}}/posts
+Authorization: Bearer {{token}}
+
+###
+
+# Update Post
+PATCH {{baseUrl}}/posts/{{postId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "title": " Post2 Updated",
+    "content": "content Updated"
+}
+
+###
+
+# Create Comment
+# @name createComment
+POST {{baseUrl}}/comments
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "content": "Nice post!",
+    "postId": "{{postId}}"
+}
+
+
+###
+
+# Get All Comments (User's comments)
+GET {{baseUrl}}/comments
+Authorization: Bearer {{token}}
+
+###
+
+# Get Comments by Post
+GET {{baseUrl}}/comments/post/{{postId}}
+Authorization: Bearer {{token}}
+
+###
+
+# Update Comment
+PATCH {{baseUrl}}/comments/{{commentId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "content": "Karim Updated!"
+}
+
+###
+
+# Delete Comment
+DELETE {{baseUrl}}/comments/697f43e6b191edbbacb9085a
+Authorization: Bearer {{token}}
+
+###
+
+# Delete Post
+DELETE {{baseUrl}}/posts/{{postId}}
+Authorization: Bearer {{token}}
